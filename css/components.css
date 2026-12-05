@@ -898,6 +898,21 @@
   transform: translateY(0);
 }
 
+.exp-card-desc {
+  display: none;
+  margin-top: 10px;
+  max-width: 34rem;
+  font-size: 0.84rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+  text-align: left;
+}
+
+.exp-card.is-expanded .exp-card-desc {
+  display: block;
+}
+
 /* When expanded (any card), show title bottom-left like card 01 */
 .exp-card.is-expanded .exp-card-index {
   top: 24px;
