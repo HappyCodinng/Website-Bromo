@@ -336,9 +336,33 @@ main {
   margin-bottom: 16px;
 }
 
+/* View header: logo kiri, title/subtitle kanan */
+.view-head {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 3vw, 32px);
+  margin-bottom: 28px;
+}
+.view-head .view-logo {
+  margin-bottom: 0;
+  flex-shrink: 0;
+}
+.view-head .section-sub {
+  margin-bottom: 0;
+  max-width: none;
+}
+
 /* Band beranda berpusat, jadi logonya ikut berpusat */
 .highlights-band .view-logo {
   margin: 0 auto 16px;
+}
+
+@media (max-width: 640px) {
+  .view-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
 }
 
 /* ---------- Tab bar (mobile only) ---------- */

@@ -310,7 +310,7 @@
   margin-inline: auto;
   border-radius: 58% 42% 52% 48% / 46% 56% 44% 54%;
   overflow: hidden;
-  box-shadow: 0 24px 60px rgba(43, 38, 32, 0.14);
+  box-shadow: none;
   background: transparent;
 }
 
@@ -332,41 +332,10 @@
   object-position: center;
 }
 
-.view360-media::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background:
-    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.28), transparent 46%),
-    radial-gradient(circle at 70% 76%, rgba(12, 25, 10, 0.32), transparent 58%);
-  mix-blend-mode: soft-light;
-  pointer-events: none;
-}
-
-.view360-orb::before {
-  content: "";
-  position: absolute;
-  top: 18px;
-  left: 18px;
-  z-index: 3;
-  width: clamp(72px, 16%, 104px);
-  aspect-ratio: 1 / 1;
-  border: 1px solid #d8d6cf;
-  border-radius: 50%;
-  pointer-events: none;
-}
-
+.view360-media::after,
+.view360-orb::before,
 .view360-orb::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  background:
-    linear-gradient(128deg, transparent 49.5%, rgba(255, 255, 255, 0.75) 50%, transparent 50.5%),
-    rgba(251, 249, 245, 0.22);
-  clip-path: polygon(0 0, 100% 0, 42% 100%, 0 100%);
-  pointer-events: none;
+  content: none;
 }
 
 .view360-copy {
@@ -749,9 +718,245 @@
   border-bottom-color: #fff;
 }
 
+/* ---------- Experience accordion (atas section testimoni) ---------- */
+.exp-accordion-wrap {
+  background: #F5F2EB;
+  padding-block: clamp(40px, 5vw, 72px);
+  margin-bottom: clamp(40px, 5vw, 72px);
+}
+
+.exp-accordion-head {
+  margin-bottom: 28px;
+}
+
+.exp-accordion-kicker {
+  margin: 0 0 10px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--sunrise-deep);
+}
+
+.exp-accordion-title {
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: clamp(1.6rem, 3.2vw, 2.6rem);
+  line-height: 1.15;
+  color: #1c1a17;
+  max-width: 18ch;
+}
+
+.exp-accordion {
+  display: flex;
+  gap: 10px;
+  min-height: clamp(380px, 40vw, 520px);
+}
+
+.exp-card {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 320px;
+  padding: 0;
+  border: 0;
+  border-radius: 24px; /* rounded-3xl */
+  overflow: hidden;
+  background: #d8d4cb;
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(28, 26, 23, 0.08);
+  transition: flex-grow 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.exp-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 36px rgba(28, 26, 23, 0.14);
+}
+
+.exp-card:focus-visible {
+  outline: 3px solid var(--sunrise);
+  outline-offset: 4px;
+}
+
+.exp-card.is-expanded {
+  flex-grow: 4.5;
+  box-shadow: 0 18px 42px rgba(28, 26, 23, 0.16);
+}
+
+.exp-card-media,
+.exp-card-media picture,
+.exp-card-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.exp-card-media img {
+  object-fit: cover;
+  object-position: var(--exp-pos, 50% 45%);
+  filter: grayscale(1) brightness(0.56) contrast(1.05);
+  transform: scale(1);
+  transition: transform 0.7s ease, filter 0.5s ease, object-position 0.5s ease;
+}
+
+.exp-card:hover .exp-card-media img {
+  filter: grayscale(0.82) brightness(0.62) contrast(1.03);
+}
+
+.exp-card.is-expanded .exp-card-media img {
+  /* Foto aktif tetap berwarna asli (tanpa grayscale/desaturasi) */
+  filter: brightness(0.98) saturate(1.02);
+  transform: scale(1.02);
+  /* Saat terbuka, pakai posisi crop aman agar subjek utama tidak terpotong sembarangan */
+  object-position: var(--exp-pos-expanded, var(--exp-pos, 50% 40%));
+}
+
+/* Overlay gelap untuk kartu non-aktif: pastikan teks putih kontras di atas foto grayscale */
+.exp-card-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(20, 18, 15, 0.34) 0%, rgba(20, 18, 15, 0.46) 45%, rgba(20, 18, 15, 0.62) 100%);
+  pointer-events: none;
+  transition: background 0.35s ease;
+}
+
+/* Kartu aktif: gradasi gelap hanya di bawah agar judul putih terbaca, foto atas tetap jelas/berwarna */
+.exp-card.is-expanded .exp-card-shade {
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.0) 28%, rgba(0, 0, 0, 0.12) 48%, rgba(0, 0, 0, 0.62) 100%);
+}
+
+.exp-card-inner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  padding: 24px;
+  z-index: 1;
+}
+
+.exp-card-index {
+  position: absolute;
+  top: 22px;
+  left: 22px;
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.92);
+  line-height: 1;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+}
+
+.exp-card-vertical {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(180deg);
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.94);
+  white-space: nowrap;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+  transition: opacity 0.3s ease;
+}
+
+.exp-card.is-expanded .exp-card-vertical {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.exp-card-title {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", "Times", serif;
+  font-size: clamp(2rem, 3.4vw, 3.2rem);
+  line-height: 1.05;
+  font-weight: 500;
+  color: #fff;
+  text-wrap: balance;
+  max-width: 7ch;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45), 0 1px 3px rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.exp-card.is-expanded .exp-card-title {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* When expanded (any card), show title bottom-left like card 01 */
+.exp-card.is-expanded .exp-card-index {
+  top: 24px;
+  left: 24px;
+}
+
+@media (max-width: 900px) {
+  .exp-accordion {
+    min-height: 380px;
+  }
+  .exp-card.is-expanded {
+    flex-grow: 3.4;
+  }
+}
+
+@media (max-width: 767px) {
+  .exp-accordion {
+    flex-direction: column;
+    min-height: 0;
+  }
+  .exp-card {
+    flex: none;
+    min-height: 96px;
+    transition: min-height 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+  }
+  .exp-card.is-expanded {
+    min-height: 340px;
+  }
+  .exp-card-inner {
+    padding: 20px;
+  }
+  .exp-card-index {
+    top: 16px;
+    left: 18px;
+  }
+  .exp-card-vertical {
+    writing-mode: horizontal-tb;
+    transform: translate(-50%, -50%);
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+  }
+  .exp-card-title {
+    font-size: clamp(1.8rem, 8vw, 2.6rem);
+    max-width: 10ch;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exp-card,
+  .exp-card-media img,
+  .exp-card-desc {
+    transition: none;
+  }
+}
+
 /* ---------- Testimoni minimalis (setelah Fasilitas · Harga · Aktivitas) ---------- */
 .testimonial-section {
-  padding-top: clamp(64px, 8vw, 96px);
+  padding-top: 0;
+  padding-bottom: clamp(40px, 6vw, 72px);
 }
 
 .testimonial-grid {
@@ -1085,6 +1290,48 @@
 }
 
 /* ---------- Katalog Produk (view Produk) ---------- */
+#produk {
+  background: #F5F2EB;
+}
+
+.produk-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 24px;
+}
+
+.filter-btn {
+  appearance: none;
+  border: 1px solid #d8d3c8;
+  background: #fffaf2;
+  color: #4a463f;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.filter-btn:hover {
+  border-color: #b9b19f;
+  transform: translateY(-1px);
+}
+
+.filter-btn:focus-visible {
+  outline: 3px solid var(--sunrise);
+  outline-offset: 3px;
+}
+
+.filter-btn.is-active {
+  background: var(--sunrise-deep);
+  border-color: var(--sunrise-deep);
+  color: #fff;
+}
+
 #produkCatalog {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr));
@@ -1097,9 +1344,132 @@
   border: 1px solid var(--line);
   border-radius: var(--radius);
   box-shadow: var(--shadow-sm);
-  padding: 22px 22px 10px;
+  padding: 18px 18px 10px;
   display: flex;
   flex-direction: column;
+}
+
+.cat-card[hidden] {
+  display: none;
+}
+
+.cat-body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* Mode filter (bukan "Semua"): foto kiri full, konten kanan, item jadi kartu */
+#produkCatalog.is-filtered {
+  grid-template-columns: 1fr;
+  gap: 28px;
+}
+
+#produkCatalog.is-filtered .cat-card {
+  display: grid;
+  grid-template-columns: minmax(280px, 46%) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+  padding: 22px;
+}
+
+#produkCatalog.is-filtered .cat-media {
+  margin: 0;
+  aspect-ratio: auto;
+  align-self: start;
+  overflow: hidden;
+  background: #efeae0;
+}
+
+#produkCatalog.is-filtered .cat-media picture,
+#produkCatalog.is-filtered .cat-media img {
+  position: static;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+#produkCatalog.is-filtered .cat-media img {
+  object-fit: contain;
+  object-position: center top;
+}
+
+#produkCatalog.is-filtered .cat-head {
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+}
+
+#produkCatalog.is-filtered .cat-head h3 {
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  line-height: 1.15;
+}
+
+#produkCatalog.is-filtered .prod-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+  gap: 14px;
+}
+
+#produkCatalog.is-filtered .prod-item {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid #ece5d8;
+  border-bottom: 1px solid #ece5d8;
+  border-radius: 14px;
+  background: #fcfaf6;
+}
+
+#produkCatalog.is-filtered .prod-price {
+  text-align: left;
+}
+
+#produkCatalog.is-filtered .cat-card[hidden] {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  #produkCatalog.is-filtered .cat-card {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 18px;
+  }
+}
+
+.cat-media {
+  display: block;
+  position: relative;
+  width: 100%;
+  padding: 0;
+  margin: 0 0 16px;
+  border: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #d8d4cb;
+  aspect-ratio: 4 / 3;
+  box-shadow: 0 6px 16px rgba(28, 26, 23, 0.06);
+}
+
+.cat-media picture,
+.cat-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.cat-media img {
+  object-fit: cover;
+  object-position: var(--cat-pos, 50% 45%);
+  filter: saturate(0.98) brightness(0.99);
+}
+
+@media (max-width: 640px) {
+  .cat-media {
+    aspect-ratio: 4 / 3.6;
+  }
 }
 
 .cat-head {
@@ -1183,6 +1553,24 @@
   font-size: 0.74rem;
   color: var(--muted);
   white-space: nowrap;
+}
+
+.prod-cta {
+  margin-top: 10px;
+  padding: 8px 14px;
+  font-size: 0.7rem;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+@media (max-width: 520px) {
+  .prod-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .prod-price {
+    text-align: left;
+  }
 }
 
 /* ---------- Paket / Tiket Masuk (gaya poster) ---------- */
@@ -1430,6 +1818,49 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 18px;
+}
+
+.contact-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.contact-socials {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.contact-social {
+  width: 42px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 1px solid #d8d3c8;
+  background: #fffaf2;
+  color: var(--ink);
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.contact-social:hover {
+  transform: translateY(-2px);
+  border-color: var(--sunrise-deep);
+  color: var(--sunrise-deep);
+}
+
+.contact-social:focus-visible {
+  outline: 3px solid var(--sunrise);
+  outline-offset: 3px;
+}
+
+.contact-social svg {
+  width: 20px;
+  height: 20px;
+  display: block;
 }
 
 .info-card {

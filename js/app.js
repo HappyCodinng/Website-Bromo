@@ -8,8 +8,8 @@ function formatRupiah(angka) {
   return "Rp " + angka.toLocaleString("id-ID");
 }
 
-function buildWaLink(message) {
-  return "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(message);
+function buildWaLink() {
+  return "https://wa.me/" + WA_NUMBER;
 }
 
 /* ---------- View / tab switching ---------- */
@@ -167,13 +167,7 @@ function renderPaket() {
 
   grid.querySelectorAll("[data-pesan]").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      const p = PAKET.find(function (x) {
-        return x.id === btn.dataset.pesan;
-      });
-      if (!p) return;
-      const msg =
-        "Halo " + BRAND + ", saya mau pesan *" + p.nama + "* (" + formatRupiah(p.harga) + "/pax). Bisa info lebih lanjut?";
-      window.open(buildWaLink(msg), "_blank");
+      window.open(buildWaLink(), "_blank");
     });
   });
 }
@@ -183,10 +177,45 @@ function renderProduk() {
   const wrap = document.getElementById("produkCatalog");
   if (!wrap || typeof PRODUK === "undefined") return;
 
+  function catPicture(foto, kategori) {
+    if (!foto || !foto.folder) return "";
+    const base = "assets/img/" + foto.folder + "/";
+    const widths = foto.widths && foto.widths.length ? foto.widths : [480, 800, 1200];
+    const sizes = "(max-width: 640px) calc(100vw - 64px), (max-width: 1023px) calc(50vw - 52px), 360px";
+    const srcset = function (ext) {
+      return widths.map(function (w) { return base + w + "." + ext + " " + w + "w"; }).join(", ");
+    };
+    const fallbackW = widths.indexOf(800) !== -1 ? 800 : widths[Math.min(2, widths.length - 1)];
+    const pos = foto.pos || "50% 45%";
+    const posOpen = foto.posOpen || pos;
+    return (
+      '<div class="cat-media" style="--cat-pos:' + posOpen + ';">' +
+        '<picture>' +
+          '<source type="image/avif" srcset="' + srcset("avif") + '" sizes="' + sizes + '" />' +
+          '<source type="image/webp" srcset="' + srcset("webp") + '" sizes="' + sizes + '" />' +
+          '<img src="' + base + fallbackW + '.jpg" srcset="' + srcset("jpg") + '" sizes="' + sizes + '"' +
+            ' width="' + (foto.width || 800) + '" height="' + (foto.height || 447) + '"' +
+            ' alt="' + (foto.alt || kategori) + '" loading="lazy" decoding="async" />' +
+        '</picture>' +
+      '</div>'
+    );
+  }
+
+  const ctaLabels = {
+    "Kuliner & BBQ": "Reservasi",
+    "Honeymoon Package": "Cek ketersediaan",
+    "Bromo Private Trip": "Cek ketersediaan",
+    "Bromo Trekking": "Cek ketersediaan",
+    "Bromo Hillside Village": "Cek ketersediaan",
+    "Menu Buffet": "Reservasi"
+  };
+
   wrap.innerHTML = PRODUK.map(function (cat) {
     const note = cat.note
       ? '<p class="cat-note">' + cat.note + "</p>"
       : "";
+    const media = catPicture(cat.foto, cat.kategori);
+    const ctaLabel = ctaLabels[cat.kategori] || "";
     const items = cat.items
       .map(function (it) {
         const sub = it.hargaSub
@@ -194,6 +223,9 @@ function renderProduk() {
           : "";
         const ket = it.ket
           ? '<p class="prod-ket">' + it.ket + "</p>"
+          : "";
+        const cta = ctaLabel
+          ? '<a class="btn btn-wa prod-cta" href="' + buildWaLink() + '" target="_blank" rel="noopener noreferrer">' + ctaLabel + '</a>'
           : "";
         return (
           '<li class="prod-item">' +
@@ -204,6 +236,7 @@ function renderProduk() {
             '<div class="prod-price">' +
               '<span class="prod-amount">' + it.hargaUtama + "</span>" +
               sub +
+              cta +
             "</div>" +
           "</li>"
         );
@@ -211,26 +244,115 @@ function renderProduk() {
       .join("");
 
     return (
-      '<section class="cat-card" aria-label="' + cat.kategori + '">' +
-        '<div class="cat-head">' +
-          "<h3>" + cat.kategori + "</h3>" +
-          note +
+      '<section class="cat-card" data-category="' + cat.kategori + '" aria-label="' + cat.kategori + '">' +
+        media +
+        '<div class="cat-body">' +
+          '<div class="cat-head">' +
+            "<h3>" + cat.kategori + "</h3>" +
+            note +
+          "</div>" +
+          '<ul class="prod-list">' + items + "</ul>" +
         "</div>" +
-        '<ul class="prod-list">' + items + "</ul>" +
       "</section>"
     );
   }).join("");
+
+}
+
+/* ---------- Filter katalog produk ---------- */
+function initProdukFilter() {
+  const buttons = Array.prototype.slice.call(document.querySelectorAll('.filter-btn[data-filter]'));
+  const catalog = document.getElementById('produkCatalog');
+  const cards = function () { return Array.prototype.slice.call(document.querySelectorAll('#produkCatalog .cat-card[data-category]')); };
+  if (!buttons.length) return;
+
+  function apply(filter) {
+    const isFiltered = filter !== 'all';
+    if (catalog) catalog.classList.toggle('is-filtered', isFiltered);
+    buttons.forEach(function (btn) {
+      const active = btn.dataset.filter === filter;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+    cards().forEach(function (card) {
+      const match = !isFiltered || card.dataset.category === filter;
+      card.hidden = !match;
+    });
+  }
+
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      apply(btn.dataset.filter || 'all');
+    });
+  });
 }
 
 /* ---------- Pasang link WhatsApp statis ---------- */
 function setupWaLinks() {
-  const greetLink = buildWaLink(WA_GREETING);
+  const waLink = buildWaLink();
   ["headerCta", "footerWa", "footerWaIcon"].forEach(function (id) {
     const el = document.getElementById(id);
     if (!el) return;
-    el.href = greetLink;
+    el.href = waLink;
     el.target = "_blank";
     el.rel = "noopener";
+  });
+}
+
+/* ---------- Accordion pengalaman (atas testimoni) ---------- */
+function initExpAccordion() {
+  const cards = Array.prototype.slice.call(document.querySelectorAll('.exp-card'));
+  if (!cards.length) return;
+
+  function syncCardSizes(card, expanded) {
+    const nextSizes = expanded ? card.dataset.sizesExpanded : card.dataset.sizesCollapsed;
+    if (!nextSizes) return;
+    card.querySelectorAll('source[sizes], img[sizes]').forEach(function (el) {
+      if (el.getAttribute('sizes') !== nextSizes) {
+        el.setAttribute('sizes', nextSizes);
+      }
+    });
+  }
+
+  function expand(target) {
+    cards.forEach(function (card) {
+      const isActive = card === target;
+      card.classList.toggle('is-expanded', isActive);
+      card.setAttribute('aria-expanded', String(isActive));
+      // Penting: saat kartu melebar, sizes harus ikut membesar agar browser memilih file resolusi yang cukup (mencegah blur/upscale).
+      syncCardSizes(card, isActive);
+    });
+  }
+
+  // Default: kartu paling kiri (pertama) terbuka
+  expand(cards[0]);
+
+  cards.forEach(function (card) {
+    card.addEventListener('click', function () {
+      expand(card);
+    });
+
+    // Expanding accordion saat hover (pointer mouse/pen). Touch diabaikan agar tap tetap natural.
+    card.addEventListener('pointerenter', function (event) {
+      if (event.pointerType && event.pointerType !== 'mouse' && event.pointerType !== 'pen') return;
+      expand(card);
+    });
+
+    // Akses keyboard: fokus juga membuka kartu
+    card.addEventListener('focus', function () {
+      expand(card);
+    });
+
+    card.addEventListener('keydown', function (event) {
+      if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft' && event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+      const current = cards.indexOf(card);
+      if (current < 0) return;
+      event.preventDefault();
+      const dir = (event.key === 'ArrowRight' || event.key === 'ArrowDown') ? 1 : -1;
+      const next = cards[(current + dir + cards.length) % cards.length];
+      next.focus();
+      expand(next);
+    });
   });
 }
 
@@ -379,8 +501,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
   renderPaket();
   renderProduk();
+  initProdukFilter();
   setupWaLinks();
   initHeroSlider();
+  initExpAccordion();
   initTestimoni();
   updateHeaderState();
 

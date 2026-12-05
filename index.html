@@ -20,8 +20,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/base.css?v=20261204d">
-  <link rel="stylesheet" href="css/components.css?v=20261204d">
+  <link rel="stylesheet" href="css/base.css?v=20261205zc">
+  <link rel="stylesheet" href="css/components.css?v=20261205zc">
 
   <!-- Preload foto hero LCP (Sky Bridge) — AVIF utk browser modern, responsif per lebar layar -->
   <link rel="preload" as="image" type="image/avif" fetchpriority="high"
@@ -236,21 +236,11 @@
         <div class="container view360-layout">
           <div class="view360-orb">
             <div class="view360-media">
-              <picture>
-                <source type="image/avif"
-                  srcset="assets/img/tiny-planet/320.avif 320w, assets/img/tiny-planet/480.avif 480w, assets/img/tiny-planet/520.avif 520w"
-                  sizes="(max-width: 860px) calc(100vw - 48px), 520px">
-                <source type="image/webp"
-                  srcset="assets/img/tiny-planet/320.webp 320w, assets/img/tiny-planet/480.webp 480w, assets/img/tiny-planet/520.webp 520w"
-                  sizes="(max-width: 860px) calc(100vw - 48px), 520px">
-                <img class="view360-img" src="assets/img/tiny-planet/520.jpg"
-                  srcset="assets/img/tiny-planet/320.jpg 320w, assets/img/tiny-planet/480.jpg 480w, assets/img/tiny-planet/520.jpg 520w"
-                  sizes="(max-width: 860px) calc(100vw - 48px), 520px"
-                  width="520" height="401"
-                  alt="Pratinjau tiny planet 360° Bromo Hillside: pegunungan, savana, fasilitas wisata, dan penginapan modern dari ketinggian 2.400 mdpl"
-                  loading="lazy" decoding="async"
-                  onerror="this.onerror=null;this.src='https://picsum.photos/seed/hillside-tiny-planet/520/401';">
-              </picture>
+              <img class="view360-img" src="assets/img/tiny-planet/tiny-planet.webp"
+                width="480" height="480"
+                alt="Pratinjau tiny planet 360° Bromo Hillside: pegunungan, savana, fasilitas wisata, dan penginapan modern dari ketinggian 2.400 mdpl"
+                loading="lazy" decoding="async"
+                onerror="this.onerror=null;this.src='assets/img/tiny-planet/520.jpg';">
             </div>
           </div>
           <div class="view360-copy">
@@ -535,6 +525,111 @@
 
       <!-- Testimoni -->
       <section class="testimonial-section" aria-label="Ulasan tamu Bromo Hillside">
+        <div class="exp-accordion-wrap">
+          <div class="container">
+            <div class="exp-accordion-head">
+              <p class="exp-accordion-kicker">Pengalaman Bromo Hillside</p>
+              <h2 class="exp-accordion-title">Momen yang menanti di atas awan.</h2>
+            </div>
+            <div class="exp-accordion" aria-label="Sorotan pengalaman Bromo Hillside">
+              <button data-sizes-collapsed="(max-width: 767px) calc(100vw - 32px), (max-width: 1100px) 12vw, 140px" data-sizes-expanded="(max-width: 767px) calc(100vw - 32px), (max-width: 1100px) 42vw, 520px" type="button" class="exp-card is-expanded" aria-expanded="true" aria-controls="exp-desc-1" id="exp-card-1" data-sizes-collapsed="(max-width: 767px) calc(100vw - 32px), (max-width: 1100px) 12vw, 140px" data-sizes-expanded="(max-width: 767px) calc(100vw - 32px), (max-width: 1100px) 42vw, 520px" style="--exp-pos: 50% 45%; --exp-pos-expanded: 50% 42%;">
+                <span class="exp-card-media">
+                  <picture>
+                    <source type="image/avif" srcset="assets/img/steamboat_bbq/480.avif 480w, assets/img/steamboat_bbq/800.avif 800w, assets/img/steamboat_bbq/1200.avif 1200w, assets/img/steamboat_bbq/1600.avif 1600w, assets/img/steamboat_bbq/2000.avif 2000w" sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 1100px) 42vw, 520px" />
+                    <source type="image/webp" srcset="assets/img/steamboat_bbq/480.webp 480w, assets/img/steamboat_bbq/800.webp 800w, assets/img/steamboat_bbq/1200.webp 1200w, assets/img/steamboat_bbq/1600.webp 1600w, assets/img/steamboat_bbq/2000.webp 2000w" sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 1100px) 42vw, 520px" />
+                    <img src="assets/img/steamboat_bbq/800.jpg" srcset="assets/img/steamboat_bbq/480.jpg 480w, assets/img/steamboat_bbq/800.jpg 800w, assets/img/steamboat_bbq/1200.jpg 1200w, assets/img/steamboat_bbq/1600.jpg 1600w, assets/img/steamboat_bbq/2000.jpg 2000w" sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 1100px) 42vw, 520px" width="800" height="447" alt="Kuliner steamboat dan BBQ di Bromo Hillside" loading="lazy" decoding="async" />
+                  </picture>
+                </span>
+                <span class="exp-card-shade" aria-hidden="true"></span>
+                <span class="exp-card-inner">
+                  <span class="exp-card-index">01</span>
+                  <span class="exp-card-title" id="exp-desc-1">Kuliner dan BBQ</span>
+                </span>
+              </button>
+
+              <button data-sizes-collapsed="(max-width: 767px) calc(100vw - 32px), (max-width: 1100px) 12vw, 140px" data-sizes-expanded="(max-width: 767px) calc(100vw - 32px), (max-width: 1100px) 42vw, 520px" type="button" class="exp-card" aria-expanded="false" aria-controls="exp-desc-2" id="exp-card-2" data-sizes-collapsed="(max-width: 767px) calc(100vw - 32px), (max-width: 1100px) 12vw, 140px" data-sizes-expanded="(max-width: 767px) calc(100vw - 32px), (max-width: 1100px) 42vw, 520px" style="--exp-pos: 50% 38%; --exp-pos-expanded: 50% 35%;">
+                <span class="exp-card-media">
+                  <picture>
+                    <source type="image/avif" srcset="assets/img/honeymoon/480.avif 480w, assets/img/honeymoon/800.avif 800w, assets/img/honeymoon/1200.avif 1200w, assets/img/honeymoon/1600.avif 1600w, assets/img/honeymoon/2000.avif 2000w" sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 1100px) 12vw, 140px" />
+                    <source type="image/webp" srcset="assets/img/honeymoon/480.webp 480w, assets/img/honeymoon/800.webp 800w, assets/img/honeymoon/1200.webp 1200w, assets/img/honeymoon/1600.webp 1600w, assets/img/honeymoon/2000.webp 2000w" sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 1100px) 12vw, 140px" />
+                    <img src="assets/img/honeymoon/800.jpg" srcset="assets/img/honeymoon/480.jpg 480w, assets/img/honeymoon/800.jpg 800w, assets/img/honeymoon/1200.jpg 1200w, assets/img/honeymoon/1600.jpg 1600w, assets/img/honeymoon/2000.jpg 2000w" sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 1100px) 12vw, 140px" width="800" height="447" alt="Honeymoon package Bromo Hillside" loading="lazy" decoding="async" />
+                  </picture>
+                </span>
+                <span class="exp-card-shade" aria-hidden="true"></span>
+                <span class="exp-card-inner">
+                  <span class="exp-card-index">02</span>
+                  <span class="exp-card-vertical">HONEYMOON PACKAGE</span>
+                  <span class="exp-card-title" id="exp-desc-2">Honeymoon Package</span>
+                </span>
+              </button>
+
+              <button data-sizes-collapsed="(max-width: 767px) calc(100vw - 32px), (max-width: 1100px) 12vw, 140px" data-sizes-expanded="(max-width: 767px) calc(100vw - 32px), (max-width: 1100px) 42vw, 520px" type="button" class="exp-card" aria-expanded="false" aria-controls="exp-desc-3" id="exp-card-3" data-sizes-collapsed="(max-width: 767px) calc(100vw - 32px), (max-width: 1100px) 12vw, 140px" data-sizes-expanded="(max-width: 767px) calc(100vw - 32px), (max-width: 1100px) 42vw, 520px" style="--exp-pos: 50% 50%; --exp-pos-expanded: 50% 45%;">
+                <span class="exp-card-media">
+                  <picture>
+                    <source type="image/avif" srcset="assets/img/trip-update/480.avif 480w, assets/img/trip-update/800.avif 800w, assets/img/trip-update/1200.avif 1200w, assets/img/trip-update/1600.avif 1600w, assets/img/trip-update/2000.avif 2000w" sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 1100px) 12vw, 140px" />
+                    <source type="image/webp" srcset="assets/img/trip-update/480.webp 480w, assets/img/trip-update/800.webp 800w, assets/img/trip-update/1200.webp 1200w, assets/img/trip-update/1600.webp 1600w, assets/img/trip-update/2000.webp 2000w" sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 1100px) 12vw, 140px" />
+                    <img src="assets/img/trip-update/800.jpg" srcset="assets/img/trip-update/480.jpg 480w, assets/img/trip-update/800.jpg 800w, assets/img/trip-update/1200.jpg 1200w, assets/img/trip-update/1600.jpg 1600w, assets/img/trip-update/2000.jpg 2000w" sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 1100px) 12vw, 140px" width="800" height="447" alt="Bromo private trip melintasi savana" loading="lazy" decoding="async" />
+                  </picture>
+                </span>
+                <span class="exp-card-shade" aria-hidden="true"></span>
+                <span class="exp-card-inner">
+                  <span class="exp-card-index">03</span>
+                  <span class="exp-card-vertical">BROMO PRIVATE TRIP</span>
+                  <span class="exp-card-title" id="exp-desc-3">Bromo Private Trip</span>
+                </span>
+              </button>
+
+              <button data-sizes-collapsed="(max-width: 767px) calc(100vw - 32px), (max-width: 1100px) 12vw, 140px" data-sizes-expanded="(max-width: 767px) calc(100vw - 32px), (max-width: 1100px) 42vw, 520px" type="button" class="exp-card" aria-expanded="false" aria-controls="exp-desc-4" id="exp-card-4" data-sizes-collapsed="(max-width: 767px) calc(100vw - 32px), (max-width: 1100px) 12vw, 140px" data-sizes-expanded="(max-width: 767px) calc(100vw - 32px), (max-width: 1100px) 42vw, 520px" style="--exp-pos: 50% 45%; --exp-pos-expanded: 50% 40%;">
+                <span class="exp-card-media">
+                  <picture>
+                    <source type="image/avif" srcset="assets/img/trekking/320.avif 320w, assets/img/trekking/480.avif 480w, assets/img/trekking/800.avif 800w, assets/img/trekking/1200.avif 1200w, assets/img/trekking/1600.avif 1600w, assets/img/trekking/2000.avif 2000w, assets/img/trekking/2400.avif 2400w" sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 1100px) 12vw, 140px" />
+                    <source type="image/webp" srcset="assets/img/trekking/320.webp 320w, assets/img/trekking/480.webp 480w, assets/img/trekking/800.webp 800w, assets/img/trekking/1200.webp 1200w, assets/img/trekking/1600.webp 1600w, assets/img/trekking/2000.webp 2000w, assets/img/trekking/2400.webp 2400w" sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 1100px) 12vw, 140px" />
+                    <img src="assets/img/trekking/800.jpg" srcset="assets/img/trekking/320.jpg 320w, assets/img/trekking/480.jpg 480w, assets/img/trekking/800.jpg 800w, assets/img/trekking/1200.jpg 1200w, assets/img/trekking/1600.jpg 1600w, assets/img/trekking/2000.jpg 2000w, assets/img/trekking/2400.jpg 2400w" sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 1100px) 12vw, 140px" width="800" height="447" alt="Bromo trekking di kawasan Bromo Hillside" loading="lazy" decoding="async" />
+                  </picture>
+                </span>
+                <span class="exp-card-shade" aria-hidden="true"></span>
+                <span class="exp-card-inner">
+                  <span class="exp-card-index">04</span>
+                  <span class="exp-card-vertical">BROMO TREKKING</span>
+                  <span class="exp-card-title" id="exp-desc-4">Bromo Trekking</span>
+                </span>
+              </button>
+
+              <button data-sizes-collapsed="(max-width: 767px) calc(100vw - 32px), (max-width: 1100px) 12vw, 140px" data-sizes-expanded="(max-width: 767px) calc(100vw - 32px), (max-width: 1100px) 42vw, 520px" type="button" class="exp-card" aria-expanded="false" aria-controls="exp-desc-5" id="exp-card-5" data-sizes-collapsed="(max-width: 767px) calc(100vw - 32px), (max-width: 1100px) 12vw, 140px" data-sizes-expanded="(max-width: 767px) calc(100vw - 32px), (max-width: 1100px) 42vw, 520px" style="--exp-pos: 50% 45%; --exp-pos-expanded: 50% 42%;">
+                <span class="exp-card-media">
+                  <picture>
+                    <source type="image/avif" srcset="assets/img/village/480.avif 480w, assets/img/village/800.avif 800w, assets/img/village/1200.avif 1200w, assets/img/village/1600.avif 1600w, assets/img/village/2000.avif 2000w" sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 1100px) 12vw, 140px" />
+                    <source type="image/webp" srcset="assets/img/village/480.webp 480w, assets/img/village/800.webp 800w, assets/img/village/1200.webp 1200w, assets/img/village/1600.webp 1600w, assets/img/village/2000.webp 2000w" sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 1100px) 12vw, 140px" />
+                    <img src="assets/img/village/800.jpg" srcset="assets/img/village/480.jpg 480w, assets/img/village/800.jpg 800w, assets/img/village/1200.jpg 1200w, assets/img/village/1600.jpg 1600w, assets/img/village/2000.jpg 2000w" sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 1100px) 12vw, 140px" width="800" height="447" alt="Bromo Hillside Village di Ngadas" loading="lazy" decoding="async" />
+                  </picture>
+                </span>
+                <span class="exp-card-shade" aria-hidden="true"></span>
+                <span class="exp-card-inner">
+                  <span class="exp-card-index">05</span>
+                  <span class="exp-card-vertical">BROMO HILLSIDE VILLAGE</span>
+                  <span class="exp-card-title" id="exp-desc-5">Bromo Hillside Village</span>
+                </span>
+              </button>
+
+              <button data-sizes-collapsed="(max-width: 767px) calc(100vw - 32px), (max-width: 1100px) 12vw, 140px" data-sizes-expanded="(max-width: 767px) calc(100vw - 32px), (max-width: 1100px) 42vw, 520px" type="button" class="exp-card" aria-expanded="false" aria-controls="exp-desc-6" id="exp-card-6" data-sizes-collapsed="(max-width: 767px) calc(100vw - 32px), (max-width: 1100px) 12vw, 140px" data-sizes-expanded="(max-width: 767px) calc(100vw - 32px), (max-width: 1100px) 42vw, 520px" style="--exp-pos: 50% 35%; --exp-pos-expanded: 50% 30%;">
+                <span class="exp-card-media">
+                  <picture>
+                    <source type="image/avif" srcset="assets/img/menu-buffet/320.avif 320w, assets/img/menu-buffet/360.avif 360w, assets/img/menu-buffet/480.avif 480w, assets/img/menu-buffet/640.avif 640w, assets/img/menu-buffet/720.avif 720w" sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 1100px) 12vw, 140px" />
+                    <source type="image/webp" srcset="assets/img/menu-buffet/320.webp 320w, assets/img/menu-buffet/360.webp 360w, assets/img/menu-buffet/480.webp 480w, assets/img/menu-buffet/640.webp 640w, assets/img/menu-buffet/720.webp 720w" sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 1100px) 12vw, 140px" />
+                    <img src="assets/img/menu-buffet/480.jpg" srcset="assets/img/menu-buffet/320.jpg 320w, assets/img/menu-buffet/360.jpg 360w, assets/img/menu-buffet/480.jpg 480w, assets/img/menu-buffet/640.jpg 640w, assets/img/menu-buffet/720.jpg 720w" sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 1100px) 12vw, 140px" width="480" height="679" alt="Menu buffet Bromo Hillside" loading="lazy" decoding="async" />
+                  </picture>
+                </span>
+                <span class="exp-card-shade" aria-hidden="true"></span>
+                <span class="exp-card-inner">
+                  <span class="exp-card-index">06</span>
+                  <span class="exp-card-vertical">MENU BUFFET</span>
+                  <span class="exp-card-title" id="exp-desc-6">Menu Buffet</span>
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+
         <div class="container">
           <div class="testimonial-grid">
             <div class="rating-panel">
@@ -614,7 +709,7 @@
               <h3 class="survey-heading">SURVEI KEPUASAN PELANGGAN</h3>
               <p class="survey-desc">Penilaian dan saran Anda membantu kami memperbaiki layanan. Waktu pengisian ±3–5 menit.</p>
             </div>
-            <button class="survey-cta" type="button">ISI SURVEI</button>
+            <a class="survey-cta" href="https://www.google.com/maps/place/Bromo+Hillside/@-7.9739736,112.9258767,17z/data=!4m8!3m7!1s0x2dd6377616504031:0xa294e98df7f7df1b!8m2!3d-7.9739736!4d112.9258767!9m1!1b1!16s%2Fg%2F11sf85hmk4?entry=ttu&amp;g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer">ISI SURVEI</a>
           </div>
         </div>
       </section>
@@ -623,11 +718,15 @@
     <!-- Paket -->
     <section id="paket" class="view" aria-label="Paket Tiket">
       <div class="container">
-        <img class="view-logo" src="assets/img/logo.webp" width="320" height="226"
-          alt="Bromo Hillside" loading="lazy" decoding="async">
-        <h1 class="sr-only">Paket Tiket Bromo Hillside</h1>
-        <h2 class="section-title">Harga Tiket Masuk Bromo Hillside</h2>
-        <p class="section-sub">Pilih tiket masuk cafe yang sesuai. Harga tiket Taman Nasional Bromo terpisah.</p>
+        <div class="view-head">
+          <img class="view-logo" src="assets/img/logo.webp" width="320" height="226"
+            alt="Bromo Hillside" loading="lazy" decoding="async">
+          <div class="view-head-text">
+            <h1 class="sr-only">Paket Tiket Bromo Hillside</h1>
+            <h2 class="section-title">Harga Tiket Masuk Bromo Hillside</h2>
+            <p class="section-sub">Pilih tiket masuk cafe yang sesuai. Harga tiket Taman Nasional Bromo terpisah.</p>
+          </div>
+        </div>
         <div class="paket-grid" id="paketGrid"><!-- diisi oleh js/app.js --></div>
       </div>
     </section>
@@ -635,11 +734,24 @@
     <!-- Produk (Katalog lengkap) -->
     <section id="produk" class="view" aria-label="Katalog Produk">
       <div class="container">
-        <img class="view-logo" src="assets/img/logo.webp" width="320" height="226"
-          alt="Bromo Hillside" loading="lazy" decoding="async">
-        <h1 class="sr-only">Katalog Produk Bromo Hillside</h1>
-        <h2 class="section-title">Katalog Produk Bromo Hillside</h2>
-        <p class="section-sub">Kuliner, penginapan, trip, trekking, dan menu buffet — semua dalam satu tempat.</p>
+        <div class="view-head">
+          <img class="view-logo" src="assets/img/logo.webp" width="320" height="226"
+            alt="Bromo Hillside" loading="lazy" decoding="async">
+          <div class="view-head-text">
+            <h1 class="sr-only">Katalog Produk Bromo Hillside</h1>
+            <h2 class="section-title">Katalog Produk Bromo Hillside</h2>
+            <p class="section-sub">Kuliner, penginapan, trip, trekking, dan menu buffet — semua dalam satu tempat.</p>
+          </div>
+        </div>
+        <div class="produk-filter" role="group" aria-label="Filter kategori produk">
+          <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">Semua</button>
+          <button type="button" class="filter-btn" data-filter="Kuliner &amp; BBQ" aria-pressed="false">Kuliner &amp; BBQ</button>
+          <button type="button" class="filter-btn" data-filter="Honeymoon Package" aria-pressed="false">Honeymoon</button>
+          <button type="button" class="filter-btn" data-filter="Bromo Private Trip" aria-pressed="false">Private Trip</button>
+          <button type="button" class="filter-btn" data-filter="Bromo Trekking" aria-pressed="false">Trekking</button>
+          <button type="button" class="filter-btn" data-filter="Bromo Hillside Village" aria-pressed="false">Village</button>
+          <button type="button" class="filter-btn" data-filter="Menu Buffet" aria-pressed="false">Buffet</button>
+        </div>
         <div id="produkCatalog"><!-- diisi oleh js/app.js --></div>
       </div>
     </section>
@@ -647,11 +759,15 @@
     <!-- Galeri -->
     <section id="galeri" class="view" aria-label="Galeri Foto">
       <div class="container">
-        <img class="view-logo" src="assets/img/logo.webp" width="320" height="226"
-          alt="Bromo Hillside" loading="lazy" decoding="async">
-        <h1 class="sr-only">Galeri Bromo Hillside</h1>
-        <h2 class="section-title">Galeri Bromo</h2>
-        <p class="section-sub">Momen-momen indah yang menanti kamu di Bromo.</p>
+        <div class="view-head">
+          <img class="view-logo" src="assets/img/logo.webp" width="320" height="226"
+            alt="Bromo Hillside" loading="lazy" decoding="async">
+          <div class="view-head-text">
+            <h1 class="sr-only">Galeri Bromo Hillside</h1>
+            <h2 class="section-title">Galeri Bromo</h2>
+            <p class="section-sub">Momen-momen indah yang menanti kamu di Bromo.</p>
+          </div>
+        </div>
         <div class="gallery-grid" id="galleryGrid">
           <figure class="gallery-item gallery-item--wide">
             <picture>
@@ -847,11 +963,15 @@
     <!-- Kontak -->
     <section id="kontak" class="view" aria-label="Kontak">
       <div class="container">
-        <img class="view-logo" src="assets/img/logo.webp" width="320" height="226"
-          alt="Bromo Hillside" loading="lazy" decoding="async">
-        <h1 class="sr-only">Hubungi Bromo Hillside</h1>
-        <h2 class="section-title">Hubungi Kami</h2>
-        <p class="section-sub">Temukan lokasi Bromo Hillside dan kanal reservasi kami.</p>
+        <div class="view-head">
+          <img class="view-logo" src="assets/img/logo.webp" width="320" height="226"
+            alt="Bromo Hillside" loading="lazy" decoding="async">
+          <div class="view-head-text">
+            <h1 class="sr-only">Hubungi Bromo Hillside</h1>
+            <h2 class="section-title">Hubungi Kami</h2>
+            <p class="section-sub">Temukan lokasi Bromo Hillside dan kanal reservasi kami.</p>
+          </div>
+        </div>
 
         <div class="contact-info contact-info--wide">
           <div class="contact-info-main">
@@ -859,15 +979,31 @@
               <h3>Informasi Kontak</h3>
               <ul class="info-list">
                 <li>Dusun Jarak Ijo, Ngadas, Kec. Poncokusumo, Kab. Malang, Jawa Timur 65157 (dekat Simpang Jemplang)</li>
+                <li>08113038084</li>
+                <li>bromohillside360@gmail.com</li>
+                <li>@bromo.hillside</li>
                 <li>Cafe: Weekday 07.00–17.00 · Weekend 04.00–17.00 WIB</li>
                 <li>Penginapan (Suite): buka 24 jam</li>
               </ul>
             </div>
-            <a class="btn btn-primary contact-map-btn"
-              href="https://www.google.com/maps?q=Bromo+Hillside+Ngadas+Poncokusumo+Malang"
-              target="_blank" rel="noopener noreferrer">
-              Buka di Google Maps <span aria-hidden="true">↗</span>
-            </a>
+            <div class="contact-actions">
+              <a class="btn btn-primary contact-map-btn"
+                href="https://www.google.com/maps?q=Bromo+Hillside+Ngadas+Poncokusumo+Malang"
+                target="_blank" rel="noopener noreferrer">
+                Buka di Google Maps <span aria-hidden="true">↗</span>
+              </a>
+              <div class="contact-socials" aria-label="Kontak cepat">
+                <a class="contact-social" href="https://wa.me/628113038084" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Bromo Hillside">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.52 3.48A11.94 11.94 0 0 0 12.02 0C5.4 0 .02 5.38.02 12c0 2.12.55 4.19 1.6 6.02L0 24l6.13-1.6A11.95 11.95 0 0 0 12.01 24h.01c6.61 0 11.99-5.38 11.99-12 0-3.2-1.25-6.21-3.49-8.52ZM12.02 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.64.95.97-3.55-.24-.37A9.86 9.86 0 0 1 2.2 12c0-5.42 4.41-9.82 9.83-9.82 2.62 0 5.09 1.02 6.94 2.88a9.75 9.75 0 0 1 2.87 6.95c0 5.42-4.41 9.8-9.82 9.8Zm5.39-7.35c-.29-.15-1.72-.85-1.99-.95-.27-.1-.46-.15-.66.15-.2.29-.76.95-.93 1.14-.17.2-.34.22-.63.07-.29-.15-1.23-.45-2.35-1.45-.87-.77-1.46-1.73-1.63-2.02-.17-.29-.02-.45.13-.6.13-.13.29-.34.44-.51.15-.17.2-.29.29-.49.1-.2.05-.37-.02-.52-.07-.15-.66-1.59-.91-2.18-.24-.58-.49-.5-.66-.5h-.56c-.2 0-.52.07-.79.37-.27.29-1.04 1.02-1.04 2.49 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.2 5.08 4.49.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.72-.7 1.96-1.38.24-.68.24-1.26.17-1.38-.07-.12-.27-.2-.56-.35Z"/></svg>
+                </a>
+                <a class="contact-social" href="mailto:bromohillside360@gmail.com" aria-label="Email Bromo Hillside">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4.2-8 5.33-8-5.33V6l8 5.33L20 6v2.2Z"/></svg>
+                </a>
+                <a class="contact-social" href="https://www.instagram.com/bromo.hillside/" target="_blank" rel="noopener noreferrer" aria-label="Instagram Bromo Hillside">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7 2C4.24 2 2 4.24 2 7v10c0 2.76 2.24 5 5 5h10c2.76 0 5-2.24 5-5V7c0-2.76-2.24-5-5-5H7Zm0 2h10c1.66 0 3 1.34 3 3v10c0 1.66-1.34 3-3 3H7c-1.66 0-3-1.34-3-3V7c0-1.66 1.34-3 3-3Zm10.5 1.5a1 1 0 1 0 0 2 1 1 0 0 0 0-2ZM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6Z"/></svg>
+                </a>
+              </div>
+            </div>
           </div>
           <div class="map-wrap">
             <iframe
@@ -903,7 +1039,7 @@
           </li>
           <li>
             <!-- TODO: ganti alamat email resmi Bromo Hillside -->
-            <a class="footer-social-link" href="mailto:halo@bromohillside.example" aria-label="Email Bromo Hillside">
+            <a class="footer-social-link" href="mailto:bromohillside360@gmail.com" aria-label="Email Bromo Hillside">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>
             </a>
           </li>
@@ -929,11 +1065,10 @@
         <h2 class="footer-heading" id="footer-contact-title">Hubungi</h2>
         <ul class="footer-contact">
           <li><a id="footerWa" href="#">+62 811-3038-084</a></li>
-          <li><a href="mailto:halo@bromohillside.example">halo@bromohillside.example</a></li>
+          <li><a href="mailto:bromohillside360@gmail.com">bromohillside360@gmail.com</a></li>
           <li><a href="https://www.instagram.com/bromo.hillside/" target="_blank" rel="noopener noreferrer">@bromo.hillside</a></li>
           <li>
-            <!-- TODO: ganti dengan tautan formulir survei resmi -->
-            <a class="footer-survey" href="https://forms.example.com/survei-bromo-hillside" target="_blank" rel="noopener noreferrer">
+            <a class="footer-survey" href="https://www.google.com/maps/place/Bromo+Hillside/@-7.9739736,112.9258767,17z/data=!4m8!3m7!1s0x2dd6377616504031:0xa294e98df7f7df1b!8m2!3d-7.9739736!4d112.9258767!9m1!1b1!16s%2Fg%2F11sf85hmk4?entry=ttu&amp;g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer">
               Survei Kepuasan Pelanggan <span aria-hidden="true">↗</span>
             </a>
           </li>
@@ -980,8 +1115,8 @@
     <p class="lightbox-caption" id="lightboxCaption"></p>
   </div>
 
-  <script src="js/data.js?v=20261204d"></script>
-  <script src="js/app.js?v=20261204d"></script>
-  <script src="js/gallery.js?v=20261204d"></script>
+  <script src="js/data.js?v=20261205zc"></script>
+  <script src="js/app.js?v=20261205zc"></script>
+  <script src="js/gallery.js?v=20261205zc"></script>
 </body>
 </html>

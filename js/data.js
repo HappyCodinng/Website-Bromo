@@ -115,6 +115,7 @@ const PAKET = [
 const PRODUK = [
   {
     kategori: "Kuliner & BBQ",
+    foto: { folder: "steamboat_bbq", alt: "Kuliner steamboat dan BBQ Bromo Hillside", width: 800, height: 447, pos: "50% 45%", posOpen: "50% 42%", widths: [480, 800, 1200, 1600, 2000] },
     items: [
       { nama: "Steamboat", hargaUtama: "Rp 550.000", ket: "Untuk 4 orang" },
       { nama: "BBQ Bromo Hillside", hargaUtama: "Rp 1.250.000", ket: "Untuk 6 orang" },
@@ -123,6 +124,7 @@ const PRODUK = [
   {
     kategori: "Honeymoon Package",
     note: "Hanya tersedia di weekdays",
+    foto: { folder: "honeymoon", alt: "Honeymoon package Bromo Hillside", width: 800, height: 447, pos: "50% 38%", posOpen: "50% 35%", widths: [480, 800, 1200, 1600, 2000] },
     items: [
       { nama: "Honeymoon Basic", hargaUtama: "Rp 4.500.000", ket: "Weekdays only" },
       { nama: "Honeymoon Complete", hargaUtama: "Rp 5.500.000", ket: "Weekdays only" },
@@ -131,6 +133,7 @@ const PRODUK = [
   {
     kategori: "Bromo Private Trip",
     note: "Harga per Jeep",
+    foto: { folder: "trip-update", alt: "Bromo private trip jeep Bromo Hillside", width: 800, height: 447, pos: "50% 50%", posOpen: "50% 45%", widths: [480, 800, 1200, 1600, 2000] },
     items: [
       { nama: "Sunrise Trip", hargaUtama: "Rp 800.000", hargaSub: "/Jeep", ket: "Per jeep" },
       { nama: "Panoramic Trip", hargaUtama: "Rp 650.000", hargaSub: "/Jeep", ket: "Per jeep" },
@@ -139,6 +142,7 @@ const PRODUK = [
   {
     kategori: "Bromo Trekking",
     note: "Harga per package",
+    foto: { folder: "trekking", alt: "Bromo trekking Bromo Hillside", width: 800, height: 447, pos: "50% 45%", posOpen: "50% 40%", widths: [320, 480, 800, 1200, 1600, 2000, 2400] },
     items: [
       { nama: "Trekking Basic", hargaUtama: "Rp 1.500.000", hargaSub: "/Package", ket: "Per package" },
       { nama: "Trekking Complete", hargaUtama: "Rp 2.750.000", hargaSub: "/Package", ket: "Per package" },
@@ -147,6 +151,7 @@ const PRODUK = [
   {
     kategori: "Bromo Hillside Village",
     note: "Weekday / Weekend",
+    foto: { folder: "village", alt: "Bromo Hillside Village di Ngadas", width: 800, height: 447, pos: "50% 45%", posOpen: "50% 42%", widths: [480, 800, 1200, 1600, 2000] },
     items: [
       { nama: "Tipe Bromo", hargaUtama: "Rp 3.990.000", hargaSub: "Weekend Rp 4.490.000", ket: "Villa" },
       { nama: "Tipe Semeru", hargaUtama: "Rp 3.990.000", hargaSub: "Weekend Rp 4.490.000", ket: "Villa" },
@@ -162,6 +167,7 @@ const PRODUK = [
   {
     kategori: "Menu Buffet",
     note: "Reservasi maks H-2 · 08.00–16.00 WIB · termasuk tiket masuk",
+    foto: { folder: "menu-buffet", alt: "Menu buffet Bromo Hillside", width: 480, height: 679, pos: "50% 0%", posOpen: "50% 0%", widths: [320, 360, 480, 640, 720] },
     items: [
       { nama: "Paket Platinum", hargaUtama: "Rp 135.000", hargaSub: "Rp 130.000 (>25 org)", ket: "Min 10 org · single course · /orang" },
       { nama: "Savanna Hillside", hargaUtama: "Rp 165.000", ket: "Min 25 org · 2 main course · /orang" },
