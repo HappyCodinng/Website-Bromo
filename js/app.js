@@ -287,6 +287,22 @@ function initProdukFilter() {
   });
 }
 
+/* ---------- CTA Detail kartu pengalaman ---------- */
+function initExpCardCtas() {
+  document.querySelectorAll('[data-go-produk]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      const filter = el.getAttribute('data-go-produk') || '';
+      switchTo('produk');
+      const btn = Array.prototype.slice.call(document.querySelectorAll('.filter-btn[data-filter]')).find(function (b) {
+        return b.dataset.filter === filter;
+      });
+      if (btn) btn.click();
+    });
+  });
+}
+
 /* ---------- Pasang link WhatsApp statis ---------- */
 function setupWaLinks() {
   const waLink = buildWaLink();
@@ -502,6 +518,7 @@ document.addEventListener("DOMContentLoaded", function () {
   renderPaket();
   renderProduk();
   initProdukFilter();
+  initExpCardCtas();
   setupWaLinks();
   initHeroSlider();
   initExpAccordion();
