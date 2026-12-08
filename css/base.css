@@ -57,7 +57,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #F5F2EB;
+  background: transparent;
   transition: opacity 0.45s ease, visibility 0.45s ease;
 }
 
