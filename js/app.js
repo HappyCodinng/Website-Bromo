@@ -158,18 +158,13 @@ function renderPaket() {
           '<ul class="ticket-detail">' + detail + "</ul>" +
           '<div class="ticket-foot">' +
             '<span class="ticket-price">' + formatRupiah(p.harga) + '<small>/Pax</small></span>' +
-            '<button type="button" class="btn btn-wa ticket-btn" data-pesan="' + p.id + '">Pesan</button>' +
+            '<a class="btn btn-wa ticket-btn" href="https://app.arthfael.id/tourism/reservations" target="_blank" rel="noopener noreferrer">Pesan</a>' +
           "</div>" +
         "</div>" +
       "</article>"
     );
   }).join("");
 
-  grid.querySelectorAll("[data-pesan]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      window.open(buildWaLink(), "_blank");
-    });
-  });
 }
 
 /* ---------- Render katalog produk (view Produk) ---------- */
@@ -506,8 +501,27 @@ function initTestimoni() {
   }
 }
 
+/* ---------- Loading screen ---------- */
+function initPageLoader() {
+  const loader = document.getElementById('pageLoader');
+  if (!loader) return;
+  const hide = function () {
+    if (loader.classList.contains('is-hidden')) return;
+    loader.classList.add('is-hidden');
+    setTimeout(function () { if (loader.parentNode) loader.remove(); }, 500);
+  };
+  if (document.readyState === 'complete') {
+    hide();
+  } else {
+    window.addEventListener('load', hide, { once: true });
+  }
+  // fallback agar tidak nyangkut
+  setTimeout(hide, 4000);
+}
+
 /* ---------- Init ---------- */
 document.addEventListener("DOMContentLoaded", function () {
+  initPageLoader();
   // Semua elemen dengan data-target -> switch view
   document.querySelectorAll("[data-target]").forEach(function (btn) {
     btn.addEventListener("click", function () {
