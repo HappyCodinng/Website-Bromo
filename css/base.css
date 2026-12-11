@@ -445,66 +445,85 @@ main {
   }
 }
 
-/* ---------- Tab bar (mobile only) — floating pill ---------- */
-.tab-bar {
+/* ---------- Bottom Navigation (mobile only) — floating dock ---------- */
+.bottom-nav {
+  --bn-item: 46px;       /* area sentuh / ikon default */
+  --bn-active: 58px;     /* diameter lingkaran aktif */
+  --bn-lift: 26px;       /* seberapa naik lingkaran aktif keluar bar */
   display: none;
   position: fixed;
-  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
   left: 50%;
   transform: translateX(-50%);
   z-index: 100;
-  width: max-content;
-  max-width: calc(100vw - 24px);
   align-items: center;
-  gap: 2px;
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--line);
+  gap: 4px;
+  padding: 10px 12px;
+  background: #ffffff;
   border-radius: 999px;
-  padding: 6px;
-  box-shadow: 0 12px 32px rgba(28, 32, 22, 0.16);
+  box-shadow: 0 20px 48px rgba(28, 32, 22, 0.12), 0 4px 12px rgba(28, 32, 22, 0.06);
+  width: max-content;
+  max-width: calc(100vw - 32px);
 }
 
-.tab-item {
-  flex: 0 0 auto;
+.bn-item {
+  position: relative;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
-  min-width: 54px;
-  padding: 7px 12px;
-  font-size: 0.62rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  color: var(--muted);
-  border-radius: 999px;
-  transition: color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  flex-shrink: 0;
+  width: var(--bn-item);
+  height: var(--bn-item);
+  border: none;
+  background: transparent;
+  color: #9aa0a6;
+  cursor: pointer;
+  border-radius: 50%;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.tab-item svg {
-  transition: transform 0.25s ease;
+.bn-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  color: inherit;
+  transition: background 0.28s ease, color 0.28s ease,
+    transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease;
 }
 
-.tab-item:hover {
-  transform: translateY(-3px);
-  color: var(--ink);
+.bn-icon svg {
+  width: 24px;
+  height: 24px;
 }
 
-.tab-item.active {
+.bn-item:hover {
+  color: #6b7280;
+}
+
+/* State aktif: lingkaran hijau menonjol keluar bar + ring putih (menyatu) */
+.bn-item.active {
   color: #fff;
+}
+
+.bn-item.active .bn-icon {
+  width: var(--bn-active);
+  height: var(--bn-active);
   background: linear-gradient(135deg, var(--sunrise), var(--sunrise-deep));
-  box-shadow: 0 10px 20px rgba(53, 122, 46, 0.38);
-  transform: translateY(-3px);
+  transform: translateY(calc(-1 * var(--bn-lift)));
+  box-shadow: 0 0 0 6px #ffffff, 0 14px 26px rgba(53, 122, 46, 0.32);
 }
 
-.tab-item.active:hover {
-  transform: translateY(-4px);
+/* Efek tekan (scale kecil) */
+.bn-item:active .bn-icon {
+  transform: scale(0.88);
 }
 
-.tab-item.active svg {
-  transform: translateY(-1px);
+.bn-item.active:active .bn-icon {
+  transform: translateY(calc(-1 * var(--bn-lift))) scale(0.92);
 }
 
 /* ---------- Responsive ---------- */
@@ -513,7 +532,7 @@ main {
     display: none;
   }
 
-  .tab-bar {
+  .bottom-nav {
     display: flex;
   }
 
@@ -522,7 +541,7 @@ main {
   }
 
   body {
-    padding-bottom: 92px; /* ruang untuk tab bar melayang */
+    padding-bottom: 96px; /* ruang untuk bottom nav melayang */
   }
 
   main {
@@ -537,13 +556,15 @@ main {
   .container {
     padding-inline: 16px;
   }
-  .tab-item {
-    min-width: 46px;
-    padding: 6px 8px;
-    font-size: 0.58rem;
+  .bottom-nav {
+    --bn-item: 42px;
+    --bn-active: 54px;
+    --bn-lift: 24px;
+    gap: 2px;
+    padding: 9px 10px;
   }
-  .tab-item svg {
-    width: 20px;
-    height: 20px;
+  .bn-icon svg {
+    width: 22px;
+    height: 22px;
   }
 }

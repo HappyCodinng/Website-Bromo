@@ -24,8 +24,9 @@ function switchTo(id) {
   document.querySelectorAll(".nav-link").forEach(function (b) {
     b.classList.toggle("active", b.dataset.target === id);
   });
-  document.querySelectorAll(".tab-item").forEach(function (b) {
+  document.querySelectorAll(".bn-item").forEach(function (b) {
     b.classList.toggle("active", b.dataset.target === id);
+    b.setAttribute("aria-current", b.dataset.target === id ? "page" : "false");
   });
 
   window.scrollTo({ top: 0, behavior: "smooth" });
