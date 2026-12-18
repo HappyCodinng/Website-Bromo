@@ -1,0 +1,574 @@
+/* ============================================================
+   Bromo Hillside — admin CSS (dipisah dari tema publik).
+   ============================================================ */
+
+:root {
+  --a-bg: #f4f5f7;
+  --a-panel: #ffffff;
+  --a-border: #e3e5e9;
+  --a-ink: #26292e;
+  --a-muted: #6b7280;
+  --a-brand: #357a2e;
+  --a-brand-deep: #24561f;
+  --a-danger: #c0392b;
+  --a-radius: 10px;
+}
+
+.admin {
+  min-height: 100vh;
+  background: var(--a-bg);
+  color: var(--a-ink);
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  display: flex;
+}
+
+.admin a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.admin *,
+.admin *::before,
+.admin *::after {
+  box-sizing: border-box;
+}
+
+/* ---------- Sidebar ---------- */
+.admin-sidebar {
+  width: 244px;
+  flex: 0 0 244px;
+  background: #18201a;
+  color: #cbd5cc;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.admin-sidebar-head {
+  padding: 20px 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.admin-sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Poppins", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  color: #fff;
+}
+
+.admin-sidebar-brand img {
+  width: 30px;
+  height: auto;
+  filter: brightness(0) invert(1);
+}
+
+.admin-sidebar-sub {
+  margin-top: 4px;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #7f8a81;
+}
+
+.admin-nav {
+  padding: 12px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.admin-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  color: #cbd5cc;
+  font-size: 13.5px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.admin-nav-link:hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: #fff;
+}
+
+.admin-nav-link.is-active {
+  background: var(--a-brand);
+  color: #fff;
+}
+
+.admin-sidebar-foot {
+  margin-top: auto;
+  padding: 14px 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.admin-badge {
+  font-size: 11px;
+  color: #8a968c;
+}
+
+/* ---------- Main ---------- */
+.admin-main {
+  flex: 1;
+  min-width: 0;
+  padding: 28px 32px 48px;
+  max-width: 1100px;
+}
+
+.admin-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.admin-title {
+  font-family: "Poppins", system-ui, sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.admin-sub {
+  margin: 2px 0 0;
+  color: var(--a-muted);
+  font-size: 13px;
+}
+
+/* ---------- Panels / cards ---------- */
+.admin-panel {
+  background: var(--a-panel);
+  border: 1px solid var(--a-border);
+  border-radius: var(--a-radius);
+  padding: 20px;
+  margin-bottom: 18px;
+}
+
+.admin-panel h3 {
+  font-family: "Poppins", system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  margin: 0 0 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--a-border);
+}
+
+/* Judul section tambahan (mis. "Kenapa Pilih Bromo Hillside" di Beranda) */
+.admin-subsection-head {
+  margin: 30px 0 12px;
+}
+
+.admin-subsection-head h2 {
+  font-family: "Poppins", system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.admin-subsection-head p {
+  margin: 2px 0 0;
+  color: var(--a-muted);
+  font-size: 13px;
+}
+
+.admin-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 12px;
+}
+
+.admin-grid-link {
+  display: block;
+  border: 1px solid var(--a-border);
+  border-radius: var(--a-radius);
+  padding: 16px;
+  background: #fff;
+  transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.admin-grid-link:hover {
+  border-color: var(--a-brand);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+}
+
+.admin-grid-link .t {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--a-ink);
+}
+
+.admin-grid-link .d {
+  margin-top: 3px;
+  font-size: 12px;
+  color: var(--a-muted);
+}
+
+/* ---------- Form ---------- */
+.admin-field {
+  margin-bottom: 14px;
+}
+
+.admin-field > label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #3f4650;
+  margin-bottom: 5px;
+}
+
+.admin-input,
+.admin-textarea,
+.admin-select {
+  width: 100%;
+  border: 1px solid var(--a-border);
+  border-radius: 7px;
+  padding: 8px 11px;
+  font: inherit;
+  color: var(--a-ink);
+  background: #fff;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.admin-input:focus,
+.admin-textarea:focus,
+.admin-select:focus {
+  outline: none;
+  border-color: var(--a-brand);
+  box-shadow: 0 0 0 3px rgba(53, 122, 46, 0.15);
+}
+
+.admin-textarea {
+  min-height: 72px;
+  resize: vertical;
+}
+
+.admin-hint {
+  margin-top: 4px;
+  font-size: 11.5px;
+  color: var(--a-muted);
+}
+
+.admin-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.admin-row-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+}
+
+/* Checkbox (mis. "Kartu unggulan") — disejajarkan dengan input di admin-row */
+.admin-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 22px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #3f4650;
+  cursor: pointer;
+}
+
+.admin-check input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--a-brand);
+  cursor: pointer;
+}
+
+/* ---------- List CRUD (StringList) ---------- */
+.admin-list-row {
+  display: grid;
+  grid-template-columns: 24px 1fr auto;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.admin-list-idx {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--a-brand);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.admin-list-actions {
+  display: flex;
+  gap: 4px;
+}
+
+/* ---------- Repeater / list item ---------- */.admin-item {
+  border: 1px solid var(--a-border);
+  border-radius: var(--a-radius);
+  padding: 14px;
+  margin-bottom: 12px;
+  background: #fafbfc;
+}
+
+.admin-item-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.admin-item-title {
+  font-weight: 700;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.admin-item-title .idx {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--a-brand);
+  color: #fff;
+  font-size: 11px;
+}
+
+.admin-item-actions {
+  display: flex;
+  gap: 4px;
+}
+
+/* ---------- Buttons ---------- */
+.admin-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid var(--a-border);
+  background: #fff;
+  color: var(--a-ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 13px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.admin-btn:hover {
+  background: #f2f3f5;
+}
+
+.admin-btn-primary {
+  background: var(--a-brand);
+  border-color: var(--a-brand);
+  color: #fff;
+}
+
+.admin-btn-primary:hover {
+  background: var(--a-brand-deep);
+  border-color: var(--a-brand-deep);
+}
+
+.admin-btn-danger {
+  color: var(--a-danger);
+  border-color: #f0d5d2;
+}
+
+.admin-btn-danger:hover {
+  background: #fdf0ef;
+}
+
+.admin-btn-sm {
+  padding: 5px 9px;
+  font-size: 12px;
+}
+
+.admin-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ---------- Spacer / misc ---------- */
+.admin-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  position: sticky;
+  bottom: 0;
+  background: rgba(244, 245, 247, 0.96);
+  padding: 12px 0;
+  margin-top: 4px;
+}
+
+.admin-status {
+  font-size: 13px;
+  padding: 9px 12px;
+  border-radius: 7px;
+  margin-bottom: 14px;
+}
+
+.admin-status.ok {
+  background: #e6f4e4;
+  color: #1f6b1c;
+  border: 1px solid #c4e4c1;
+}
+
+.admin-status.err {
+  background: #fdecea;
+  color: #b02a1d;
+  border: 1px solid #f5c6c0;
+}
+
+.admin-login {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: linear-gradient(160deg, #1c4c17 0%, #24561f 55%, #183a12 100%);
+  color: #fff;
+}
+
+.admin-login-card {
+  width: 100%;
+  max-width: 380px;
+  background: #fff;
+  color: var(--a-ink);
+  border-radius: 14px;
+  padding: 30px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+}
+
+.admin-login-card h1 {
+  font-family: "Poppins", system-ui, sans-serif;
+  font-size: 19px;
+  margin: 0 0 4px;
+}
+
+.admin-login-card .sub {
+  color: var(--a-muted);
+  font-size: 13px;
+  margin: 0 0 20px;
+}
+
+.admin-login-hint {
+  margin-top: 14px;
+  padding: 10px 12px;
+  background: #f4f6f3;
+  border-radius: 7px;
+  font-size: 12px;
+  color: var(--a-muted);
+  line-height: 1.55;
+}
+
+.admin-login-card .admin-btn {
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px;
+}
+
+.admin-empty {
+  color: var(--a-muted);
+  font-size: 13px;
+  padding: 10px 0;
+}
+
+.admin-divider {
+  height: 1px;
+  background: var(--a-border);
+  margin: 16px 0;
+}
+
+/* ---------- Upload gambar (logo / favicon) ---------- */
+.admin-upload {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.admin-upload-preview {
+  width: 64px;
+  height: 64px;
+  flex: 0 0 64px;
+  border: 1px solid var(--a-border);
+  border-radius: 8px;
+  background: #fafbfc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.admin-upload-preview img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.admin-upload-empty {
+  color: var(--a-muted);
+  font-size: 10.5px;
+  text-align: center;
+  padding: 4px;
+  line-height: 1.3;
+}
+
+@media (max-width: 760px) {
+  .admin {
+    flex-direction: column;
+  }
+  .admin-sidebar {
+    width: 100%;
+    flex: none;
+    height: auto;
+    position: static;
+    min-height: 0;
+  }
+  .admin-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .admin-main {
+    padding: 20px 16px 40px;
+  }
+  .admin-row,
+  .admin-row-3 {
+    grid-template-columns: 1fr;
+  }
+  .admin-list-row {
+    grid-template-columns: 24px 1fr;
+  }
+  .admin-list-actions {
+    grid-column: 2;
+  }
+}
